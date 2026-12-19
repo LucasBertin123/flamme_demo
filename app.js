@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s);let state={friend:"Alex",days:147,message:"😂🔥"};
+const $=s=>document.querySelector(s);let state={friend:"Alex",days:1000,message:"😂🔥"};
 function render(){const f=state.friend;$("#stories").innerHTML=[["🙂","Moi"],["😎",f],["🐸","Camille"],["🐱","Sam"]].map(([e,n])=>`<div class="story"><div class="avatar">${e}</div>${n}</div>`).join("");$("#chats").innerHTML=[[f,"😎",state.message,state.days],["Camille","🐸","Tu m'envoies ça ?",""],["Sam","🐱","À plus 👋",""],["Jordan","🦊","Snap reçu",""]].map(([n,e,m,d])=>`<div class="chat"><div class="avatar">${e}</div><div class="info"><div class="name">${n}</div><div class="last">${m}</div></div><div class="streak">${d!==""?`<em>🔥</em> ${d} <small>·</small>`:""}<span>›</span></div></div>`).join("");}
 $("#edit").onclick=()=>{$("#friend").value=state.friend;$("#days").value=state.days;$("#message").value=state.message;$("#settings").showModal()};
 $("#save").onclick=()=>{state={friend:$("#friend").value.trim()||"Alex",days:Math.max(0,Number($("#days").value)||0),message:$("#message").value||"🔥"};localStorage.setItem("flamme-demo",JSON.stringify(state));render()};
