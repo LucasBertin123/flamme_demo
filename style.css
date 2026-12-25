@@ -83,7 +83,7 @@ body{overflow:hidden}
 
 /* COMPTEUR DE FLAMMES */
 .streak-count{
-    color:#e85b22;
+    color:#000000;
     font-size:14px;
     font-weight:700;
     white-space:nowrap;
