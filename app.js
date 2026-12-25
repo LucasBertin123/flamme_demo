@@ -14,14 +14,14 @@ const chats = [
 // Nombre de jours de flammes par contact
 // Mets null pour ne pas afficher de flamme.
 const streaks = [
-    24,   // Les gros nullos du cul
+    null,   // Les gros nullos du cul
     12,   // Tacha
-    106,  // Victor
+    null,  // Victor
     null, // Ma Fafy
-    45,   // Qui fait la fête ?
-    8,    // Flooo
+    null,   // Qui fait la fête ?
+    null,    // Flooo
     null, // Julian Pomes
-    32,   // Bastien
+    null,   // Bastien
     null  // Marine
 ];
 
