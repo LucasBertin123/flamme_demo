@@ -1,28 +1,27 @@
 
 const chats = [
-    ['avatar_les_gros_nullos_du_cul.jpg', 'Les gros nullos du cul', 'Appuyez 2x pour répondre'],
-    ['avatar_tacha.jpg', 'Tacha', '2 nouveaux Chats · 1j'],
-    ['avatar_victor.jpg', 'Victor', 'Appuyez 2x pour répondre'],
-    ['avatar_fafy.jpg', 'Ma Fafy', 'Reçu · 3 sem.'],
-    ['avatar_sam.jpg', 'Qui fait la fête ?', 'A réagi à un Chat · 5 sem.'],
-    ['avatar_flo.jpg', 'Flooo', 'Reçu · 5 sem.'],
-    ['avatar_ju.jpg', 'Julian Pomes', 'Toulouse, Département de la Haute-Garonne'],
-    ['avatar_bastien.jpg', 'Bastien', 'Reçu · 10 sem.'],
-    ['avatar_sam.jpg', 'Marine', 'Ouvert · 12 sem.']
+    ['avatar_les_gros_nullos_du_cul.jpg', 'Les gros nullos du cul', 'Appuyez 2x pour répondre', 'groupe'],
+    ['avatar_tacha.jpg', 'Tacha', '2 nouveaux Chats · 1j', 'tacha'],
+    ['avatar_victor.jpg', 'Victor', 'Appuyez 2x pour répondre', 'victor'],
+    ['avatar_fafy.jpg', 'Ma Fafy', 'Reçu · 3 sem.', 'fafy'],
+    ['avatar_sam.jpg', 'Qui fait la fête ?', 'A réagi à un Chat · 5 sem.', 'fete'],
+    ['avatar_flo.jpg', 'Flooo', 'Reçu · 5 sem.', 'flo'],
+    ['avatar_ju.jpg', 'Julian Pomes', 'Toulouse, Département de la Haute-Garonne', 'julian'],
+    ['avatar_bastien.jpg', 'Bastien', 'Reçu · 10 sem.', 'bastien'],
+    ['avatar_sam.jpg', 'Marine', 'Ouvert · 12 sem.', 'marine']
 ];
 
 // Nombre de jours de flammes par contact
-// Mets null pour ne pas afficher de flamme.
 const streaks = [
-    null,   // Les gros nullos du cul
-    363,   // Tacha
-    null,  // Victor
-    null, // Ma Fafy
-    null,   // Qui fait la fête ?
-    null,    // Flooo
-    null, // Julian Pomes
-    null,   // Bastien
-    null  // Marine
+    null,
+    363,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
 ];
 
 const storyData = [
@@ -33,23 +32,91 @@ const storyData = [
     ['story_tony.jpg', 'Moi']
 ];
 
-// Génération des discussions
-document.getElementById('chatlist').innerHTML = chats.map((c, index) => `
-    <div class="chatrow">
-        <img class="chatavatar" src="images/${c[0]}" alt="">
-        <div class="chatmeta">
-            <div class="chatname">${c[1]}</div>
-            <div class="preview">${c[2]}</div>
-        </div>
-        ${streaks[index] !== null && streaks[index] !== undefined
-            ? `<span class="streak-count">${streaks[index]} 🔥</span>` : ''}
-        <div class="cameraico">
-            <img src="images/icons/camera2.png" alt="">
-        </div>
-    </div>
-`).join('');
+// MESSAGES INITIAUX MODIFIABLES DANS LE CODE
+// sender: "them" = reçu ; sender: "me" = envoyé
 
-// Stories
+const initialMessages = {
+    tacha: [
+        { sender: "them", text: "Coucou ça va ?", time: "14:32" },
+        { sender: "me", text: "Oui et toi ?", time: "14:35" },
+        { sender: "them", text: "Tranquille !", time: "14:36" }
+    ],
+
+    victor: [
+        { sender: "them", text: "Tu fais quoi ce soir ?", time: "18:20" },
+        { sender: "me", text: "Je sais pas encore", time: "18:25" }
+    ],
+
+    groupe: [],
+    fafy: [],
+    fete: [],
+    flo: [],
+    julian: [],
+    bastien: [],
+    marine: []
+};
+
+const STORAGE_KEY = "flamme_demo_messages_v1";
+
+let savedMessages = {};
+
+try {
+    savedMessages = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+} catch (error) {
+    savedMessages = {};
+}
+
+let currentContact = null;
+
+function getMessages(contactId) {
+    if (savedMessages[contactId]) {
+        return savedMessages[contactId];
+    }
+
+    return initialMessages[contactId] || [];
+}
+
+function saveMessages() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedMessages));
+}
+
+function renderChatList() {
+    document.getElementById('chatlist').innerHTML = chats.map((c, index) => {
+        const messages = getMessages(c[3]);
+        const lastMessage = messages[messages.length - 1];
+
+        const preview = lastMessage
+            ? (lastMessage.sender === 'me' ? 'Vous : ' : '') + lastMessage.text
+            : c[2];
+
+        return `
+            <div class="chatrow" data-contact-id="${c[3]}">
+                <img class="chatavatar" src="images/${c[0]}" alt="">
+                <div class="chatmeta">
+                    <div class="chatname">${c[1]}</div>
+                    <div class="preview">${escapeHTML(preview)}</div>
+                </div>
+                ${streaks[index] !== null && streaks[index] !== undefined
+                    ? `<span class="streak-count">${streaks[index]} 🔥</span>` : ''}
+                <div class="cameraico">
+                    <img src="images/icons/camera2.png" alt="">
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    })[char]);
+}
+
+// AFFICHAGE DES STORIES
 document.getElementById('stories').innerHTML = storyData.map(s => `
     <div class="story">
         <div class="storyring">
@@ -59,7 +126,112 @@ document.getElementById('stories').innerHTML = storyData.map(s => `
     </div>
 `).join('');
 
-// Navigation
+// OUVERTURE D'UNE CONVERSATION
+function openConversation(contactId) {
+    const contact = chats.find(c => c[3] === contactId);
+    if (!contact) return;
+
+    currentContact = contactId;
+
+    document.getElementById('conversationAvatar').src = `images/${contact[0]}`;
+    document.getElementById('conversationName').textContent = contact[1];
+
+    document.getElementById('chatScreen').classList.add('hidden');
+    document.getElementById('cameraScreen').classList.add('hidden');
+    document.getElementById('storiesScreen').classList.add('hidden');
+    document.getElementById('conversationScreen').classList.remove('hidden');
+
+    document.querySelector('.app').classList.add('conversation-open');
+
+    renderMessages();
+}
+
+// AFFICHAGE DES MESSAGES
+function renderMessages() {
+    const container = document.getElementById('messagesList');
+    const messages = getMessages(currentContact);
+
+    container.innerHTML = '';
+
+    messages.forEach(message => {
+        const bubble = document.createElement('div');
+        bubble.className = `message-bubble ${message.sender === 'me' ? 'message-me' : 'message-them'}`;
+
+        const text = document.createElement('div');
+        text.className = 'message-text';
+        text.textContent = message.text;
+
+        const time = document.createElement('div');
+        time.className = 'message-time';
+        time.textContent = message.time || '';
+
+        bubble.appendChild(text);
+        bubble.appendChild(time);
+        container.appendChild(bubble);
+    });
+
+    container.scrollTop = container.scrollHeight;
+}
+
+// ENVOI D'UN FAUX MESSAGE
+function sendFakeMessage() {
+    const input = document.getElementById('messageInput');
+    const text = input.value.trim();
+
+    if (!text || !currentContact) return;
+
+    if (!savedMessages[currentContact]) {
+        savedMessages[currentContact] = [...(initialMessages[currentContact] || [])];
+    }
+
+    const now = new Date();
+    const time = now.toLocaleTimeString('fr-FR', {
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+
+    savedMessages[currentContact].push({
+        sender: 'me',
+        text: text,
+        time: time
+    });
+
+    saveMessages();
+
+    input.value = '';
+    renderMessages();
+    renderChatList();
+}
+
+// BOUTON ENVOYER
+document.getElementById('sendMessage').addEventListener('click', sendFakeMessage);
+
+// ENVOI AVEC LA TOUCHE ENTRÉE
+document.getElementById('messageInput').addEventListener('keydown', event => {
+    if (event.key === 'Enter') {
+        event.preventDefault();
+        sendFakeMessage();
+    }
+});
+
+// RETOUR À LA LISTE DES CHATS
+document.getElementById('backToChats').addEventListener('click', () => {
+    document.getElementById('conversationScreen').classList.add('hidden');
+    document.getElementById('chatScreen').classList.remove('hidden');
+    document.querySelector('.app').classList.remove('conversation-open');
+
+    currentContact = null;
+});
+
+// CLIC SUR UN CONTACT
+document.getElementById('chatlist').addEventListener('click', event => {
+    const row = event.target.closest('.chatrow');
+    if (row) {
+        openConversation(row.dataset.contactId);
+    }
+});
+
+// NAVIGATION
 const screens = {
     chat: 'chatScreen',
     camera: 'cameraScreen',
@@ -71,15 +243,19 @@ document.querySelectorAll('.bottomnav button[data-tab]').forEach(btn => {
         let tab = btn.dataset.tab;
         if (!screens[tab]) tab = 'chat';
 
-        Object.values(screens).forEach(id =>
-            document.getElementById(id).classList.add('hidden')
-        );
+        currentContact = null;
+        document.querySelector('.app').classList.remove('conversation-open');
+        document.getElementById('conversationScreen').classList.add('hidden');
+
+        Object.values(screens).forEach(id => {
+            document.getElementById(id).classList.add('hidden');
+        });
 
         document.getElementById(screens[tab]).classList.remove('hidden');
 
-        document.querySelectorAll('.bottomnav button').forEach(b =>
-            b.classList.remove('active')
-        );
+        document.querySelectorAll('.bottomnav button').forEach(b => {
+            b.classList.remove('active');
+        });
 
         btn.classList.add('active');
 
@@ -95,3 +271,6 @@ document.querySelector('.avatar').addEventListener('click', () => {
 document.querySelector('.compose').addEventListener('click', () => {
     alert('Nouveau chat (démo)');
 });
+
+// PREMIER AFFICHAGE
+renderChatList();
