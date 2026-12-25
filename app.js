@@ -15,7 +15,7 @@ const chats = [
 // Mets null pour ne pas afficher de flamme.
 const streaks = [
     null,   // Les gros nullos du cul
-    12,   // Tacha
+    363,   // Tacha
     null,  // Victor
     null, // Ma Fafy
     null,   // Qui fait la fête ?
