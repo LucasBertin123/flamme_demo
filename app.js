@@ -42,7 +42,7 @@ document.getElementById('chatlist').innerHTML = chats.map((c, index) => `
             <div class="preview">${c[2]}</div>
         </div>
         ${streaks[index] !== null && streaks[index] !== undefined
-            ? `<span class="streak-count">🔥 ${streaks[index]}</span>`
+            ? `<span class="streak-count">${streaks[index]🔥}</span>`
             : ''}
         <div class="cameraico">
             <img src="images/icons/camera2.png" alt="">
