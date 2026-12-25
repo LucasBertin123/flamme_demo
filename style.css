@@ -62,116 +62,30 @@ body{overflow:hidden}
 .lens{width:54px;height:54px;border-radius:50%;background:#555;display:grid;place-items:center;font-size:27px}
 .lenslabels{position:absolute;bottom:88px;width:100%;display:flex;justify-content:center;gap:28px;color:#ddd;font-size:14px}
 .cameraTab{font-weight:bold}
-@media(min-width:560px){.app{border-left:1px solid #eee;border-right:1px solid #eee}}
+
+@media(min-width:560px){
+    .app{border-left:1px solid #eee;border-right:1px solid #eee}
+}
+
 .avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .storypic{object-fit:cover}
 .discovercard{padding:0}
 .discovercard img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .discovercard small{position:relative;z-index:1;margin:12px;text-shadow:0 1px 5px #000}
 .lens{object-fit:cover;border:0}
+
 .iconbtn img{width:28px;height:28px}
 .bottomnav button>img{width:28px;height:28px}
 .camera-tools img{width:28px;height:28px}
 .compose img{width:30px;height:30px}
 .compose{display:grid;place-items:center}
 .settings{min-width:24px}
-.streak-button {
-    border: none;
-    background: #fff5ed;
-    color: #e85b22;
-    border-radius: 20px;
-    padding: 7px 9px;
-    font-size: 14px;
-    font-weight: 700;
-    white-space: nowrap;
-    cursor: pointer;
-}
 
-/* FENETRE DE GESTION */
-.streak-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    background: rgba(0,0,0,0.45);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
+/* COMPTEUR DE FLAMMES */
+.streak-count{
+    color:#e85b22;
+    font-size:14px;
+    font-weight:700;
+    white-space:nowrap;
+    margin-right:2px;
 }
-
-.streak-modal.hidden {
-    display: none !important;
-}
-
-.streak-panel {
-    width: 100%;
-    max-width: 340px;
-    background: white;
-    border-radius: 22px;
-    padding: 25px 22px;
-    text-align: center;
-    position: relative;
-}
-
-.streak-close {
-    position: absolute;
-    top: 10px;
-    right: 15px;
-    border: none;
-    background: none;
-    font-size: 28px;
-    color: #777;
-}
-
-.streak-fire {
-    font-size: 55px;
-    margin-bottom: 5px;
-}
-
-.streak-title {
-    font-size: 21px;
-    margin: 5px 0;
-}
-
-.streak-contact {
-    color: #777;
-    margin-bottom: 22px;
-}
-
-.streak-panel label {
-    display: block;
-    text-align: left;
-    font-size: 14px;
-    margin-bottom: 8px;
-}
-
-.streak-panel input {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    font-size: 20px;
-    text-align: center;
-    margin-bottom: 15px;
-}
-
-.streak-save {
-    width: 100%;
-    padding: 13px;
-    border: none;
-    border-radius: 12px;
-    background: #fffc00;
-    font-size: 16px;
-    font-weight: 700;
-}
-
-.streak-delete {
-    width: 100%;
-    padding: 12px;
-    border: none;
-    background: transparent;
-    color: #e04444;
-    margin-top: 8px;
-    font-size: 14px;
-}
-
