@@ -62,39 +62,44 @@
         </button>
 
     </section>
-
+    
     <!-- CAMERA -->
     <section class="screen hidden" id="cameraScreen">
 
-        <div class="camera-tools">
-            <img src="images/icons/flip.png" alt="">
-            <img src="images/icons/flash.png" alt="">
-            <img src="images/icons/music.png" alt="">
-            <img src="images/icons/camera.png" alt="">
-            <img src="images/icons/close.png" alt="">
-        </div>
+    <!-- Flux vidéo de la caméra -->
+    <video id="cameraVideo" autoplay playsinline muted></video>
 
-        <div class="zoom">
-            <span>.5</span>
-            <strong>1x</strong>
-            <span>2</span>
-        </div>
+    <!-- Photo temporaire après capture -->
+    <img id="capturedPhoto" alt="Photo prise">
 
-        <div class="camera-bottom">
-            <span>✧</span>
-            <span>▧</span>
-            <button class="shutter"></button>
-            <img class="lens" src="images/avatar_victor.jpg" alt="Objectif">
-            <img class="lens" src="images/avatar_sam.jpg" alt="Objectif">
-        </div>
+    <!-- Message d'erreur -->
+    <div id="cameraError">
+        Impossible d'accéder à la caméra.
+        Vérifie les autorisations de ton iPhone.
+    </div>
 
-        <div class="lenslabels">
-            <span>Favoris</span>
-            <span>Pour vous</span>
-            <span>Fêtes</span>
-        </div>
+    <!-- Outils caméra -->
+    <div class="camera-tools">
+        <button type="button" id="switchCamera">
+            <img src="images/icons/flip.png" alt="Changer de caméra">
+        </button>
+    </div>
 
-    </section>
+    <!-- Commandes du bas -->
+    <div class="camera-bottom">
+
+        <span class="camera-placeholder">✧</span>
+
+        <button type="button" class="shutter" id="takePhoto">
+        </button>
+
+        <button type="button" class="retake" id="retakePhoto">
+            ↻
+        </button>
+
+    </div>
+
+</section>
 
     <!-- STORIES -->
     <section class="screen hidden" id="storiesScreen">
