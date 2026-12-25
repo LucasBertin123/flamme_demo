@@ -582,7 +582,7 @@ body {
     color: #000000;
     border-radius: 0;
     border-left: 3px solid #0a84ff;
-    padding: 5px 18px 5px 0;
+    padding: 5px 30px 5px 0;
 }
 
 .message-me {
@@ -591,7 +591,7 @@ body {
     color: #000000;
     border-radius: 0;
     border-left: 3px solid #ff3b30;
-    padding: 5px 18px 5px 0;
+    padding: 5px 30px 5px 0;
 }
 .message-bubble {
     display: flex;
