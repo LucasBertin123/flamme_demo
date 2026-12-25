@@ -85,7 +85,7 @@ body{overflow:hidden}
 .streak-count{
     color:#000000;
     font-size:14px;
-    font-weight:700;
+    font-weight:400;
     white-space:nowrap;
     margin-right:2px;
 }
