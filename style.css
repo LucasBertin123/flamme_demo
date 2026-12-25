@@ -577,7 +577,7 @@ body {
 }
 
 .message-them {
-    align-self: flex-end;
+    align-self: flex-start;
     background: transparent;
     color: #000000;
     border-radius: 0;
