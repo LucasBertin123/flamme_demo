@@ -393,90 +393,112 @@ body {
 ================================= */
 
 #cameraScreen {
+    position: relative;
     background: #000;
     color: white;
     overflow: hidden;
+    height: 100%;
 }
+
+/* Vidéo de la caméra */
+
+#cameraVideo,
+#capturedPhoto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#cameraVideo {
+    display: block;
+}
+
+#capturedPhoto {
+    display: none;
+}
+
+/* Message d'erreur */
+
+#cameraError {
+    display: none;
+    position: absolute;
+    top: 45%;
+    left: 20px;
+    right: 20px;
+    text-align: center;
+    color: white;
+    font-size: 15px;
+}
+
+/* Outils caméra */
 
 .camera-tools {
     position: absolute;
-    right: 18px;
-    top: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    font-size: 28px;
+    z-index: 2;
+    right: 20px;
+    top: 25px;
+}
+
+.camera-tools button {
+    border: 0;
+    background: rgba(0,0,0,0.35);
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
 }
 
 .camera-tools img {
-    width: 28px;
-    height: 28px;
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
 }
 
-.zoom {
-    position: absolute;
-    bottom: 220px;
-    left: 50%;
-    transform: translateX(-50%);
-    border-radius: 30px;
-    background: #1a1a1a;
-    padding: 12px 22px;
-    display: flex;
-    gap: 22px;
-    align-items: center;
-    font-size: 14px;
-}
-
-.zoom strong {
-    color: #fffc00;
-    background: #333;
-    border-radius: 50%;
-    padding: 9px;
-}
+/* Commandes du bas */
 
 .camera-bottom {
     position: absolute;
-    bottom: 125px;
+    z-index: 2;
+    bottom: 45px;
+    left: 0;
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-around;
-    font-size: 32px;
 }
+
+.camera-placeholder {
+    font-size: 32px;
+    width: 55px;
+    text-align: center;
+}
+
+/* Bouton photo */
 
 .shutter {
-    width: 90px;
-    height: 90px;
-    border: 8px solid white;
+    width: 82px;
+    height: 82px;
+    border: 6px solid white;
     background: transparent;
     border-radius: 50%;
+    cursor: pointer;
 }
 
-.lens {
-    width: 54px;
-    height: 54px;
-    border-radius: 50%;
-    background: #555;
-    display: grid;
-    place-items: center;
-    font-size: 27px;
-    object-fit: cover;
+/* Bouton reprendre */
+
+.retake {
+    width: 55px;
+    height: 55px;
     border: 0;
-}
-
-.lenslabels {
-    position: absolute;
-    bottom: 88px;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    gap: 28px;
-    color: #ddd;
-    font-size: 14px;
-}
-
-.cameraTab {
-    font-weight: bold;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.4);
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
+    visibility: hidden;
 }
 
 /* =================================
