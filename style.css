@@ -578,14 +578,14 @@ body {
 
 .message-them {
     align-self: flex-start;
-    background: #f0f0f0;
+    background: #ff3b30;
     color: #111;
     border-bottom-left-radius: 5px;
 }
 
 .message-me {
     align-self: flex-start;
-    background: #fffc00;
+    background: #0a84ff;
     color: #111;
     border-bottom-right-radius: 5px;
 }
