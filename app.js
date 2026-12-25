@@ -230,7 +230,114 @@ document.getElementById('chatlist').addEventListener('click', event => {
         openConversation(row.dataset.contactId);
     }
 });
+// =================================
+// VRAIE CAMERA
+// =================================
 
+const cameraVideo = document.getElementById('cameraVideo');
+const capturedPhoto = document.getElementById('capturedPhoto');
+const takePhotoButton = document.getElementById('takePhoto');
+const retakePhotoButton = document.getElementById('retakePhoto');
+const switchCameraButton = document.getElementById('switchCamera');
+const cameraError = document.getElementById('cameraError');
+
+let cameraStream = null;
+let facingMode = 'environment';
+
+async function startCamera() {
+
+    stopCamera();
+
+    capturedPhoto.style.display = 'none';
+    cameraVideo.style.display = 'block';
+    takePhotoButton.style.visibility = 'visible';
+    retakePhotoButton.style.visibility = 'hidden';
+    cameraError.style.display = 'none';
+
+    try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+            audio: false,
+            video: {
+                facingMode: facingMode
+            }
+        });
+
+        cameraVideo.srcObject = cameraStream;
+        await cameraVideo.play();
+
+    } catch (error) {
+        console.error('Erreur caméra :', error);
+        cameraError.style.display = 'block';
+    }
+}
+
+// Arrêter la caméra
+
+function stopCamera() {
+
+    if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+    }
+
+    cameraVideo.srcObject = null;
+}
+
+// Changer de caméra
+
+switchCameraButton.addEventListener('click', async () => {
+
+    facingMode = facingMode === 'environment'
+        ? 'user'
+        : 'environment';
+
+    await startCamera();
+});
+
+// Prendre une photo
+
+takePhotoButton.addEventListener('click', () => {
+
+    if (!cameraVideo.videoWidth) return;
+
+    const canvas = document.createElement('canvas');
+
+    canvas.width = cameraVideo.videoWidth;
+    canvas.height = cameraVideo.videoHeight;
+
+    const context = canvas.getContext('2d');
+
+    context.drawImage(
+        cameraVideo,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    capturedPhoto.src = canvas.toDataURL('image/jpeg');
+
+    capturedPhoto.style.display = 'block';
+    cameraVideo.style.display = 'none';
+
+    takePhotoButton.style.visibility = 'hidden';
+    retakePhotoButton.style.visibility = 'visible';
+
+});
+
+// Reprendre une photo
+
+retakePhotoButton.addEventListener('click', () => {
+
+    capturedPhoto.removeAttribute('src');
+
+    capturedPhoto.style.display = 'none';
+    cameraVideo.style.display = 'block';
+
+    takePhotoButton.style.visibility = 'visible';
+    retakePhotoButton.style.visibility = 'hidden';
+
+});
 // NAVIGATION
 const screens = {
     chat: 'chatScreen',
