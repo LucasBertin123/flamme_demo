@@ -246,6 +246,8 @@ let facingMode = 'environment';
 
 async function startCamera() {
 
+    alert("La fonction caméra est bien exécutée !");
+
     stopCamera();
 
     capturedPhoto.style.display = 'none';
