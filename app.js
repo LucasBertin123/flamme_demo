@@ -248,7 +248,7 @@ async function startCamera() {
 
     alert("La fonction caméra est bien exécutée !");
 
-    stopCamera();
+    //stopCamera();
 
     capturedPhoto.style.display = 'none';
     cameraVideo.style.display = 'block';
