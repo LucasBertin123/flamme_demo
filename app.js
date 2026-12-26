@@ -276,9 +276,13 @@ async function startCamera() {
         };
 
     } catch (error) {
-        console.error('Erreur caméra :', error);
-        cameraError.style.display = 'block';
-    }
+    console.error('Erreur caméra :', error);
+
+    cameraError.style.display = 'block';
+    cameraError.textContent =
+        'Erreur caméra : ' + error.name +
+        ' | ' + error.message;
+}
 }
 
 // Arrêter la caméra
