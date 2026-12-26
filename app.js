@@ -258,12 +258,22 @@ async function startCamera() {
         cameraStream = await navigator.mediaDevices.getUserMedia({
             audio: false,
             video: {
-                facingMode: facingMode
+                facingMode: { ideal: facingMode },
+            width: { ideal: 1280 },
+            height: { ideal: 720 }
             }
         });
 
         cameraVideo.srcObject = cameraStream;
-        await cameraVideo.play();
+
+        cameraVideo.onloadedmetadata = async () => {
+            try {
+                await cameraVideo.play();
+                cameraError.style.display = 'none';
+            } catch (error) {
+                    cameraError.textContent = 'Erreur vidéo : ' + error.message;
+            }
+        };
 
     } catch (error) {
         console.error('Erreur caméra :', error);
