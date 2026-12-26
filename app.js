@@ -230,6 +230,8 @@ document.getElementById('chatlist').addEventListener('click', event => {
         openConversation(row.dataset.contactId);
     }
 });
+
+
 // =================================
 // VRAIE CAMERA
 // =================================
@@ -243,12 +245,14 @@ const cameraError = document.getElementById('cameraError');
 
 let cameraStream = null;
 let facingMode = 'environment';
+let cameraStarting = false;
 
+// Démarrer la caméra
 async function startCamera() {
 
-    alert("La fonction caméra est bien exécutée !");
+    if (cameraStream || cameraStarting) return;
 
-    //stopCamera();
+    cameraStarting = true;
 
     capturedPhoto.style.display = 'none';
     cameraVideo.style.display = 'block';
@@ -257,38 +261,39 @@ async function startCamera() {
     cameraError.style.display = 'none';
 
     try {
+
+        if (!navigator.mediaDevices?.getUserMedia) {
+            throw new Error("Caméra indisponible : HTTPS requis.");
+        }
+
         cameraStream = await navigator.mediaDevices.getUserMedia({
             audio: false,
             video: {
                 facingMode: { ideal: facingMode },
-            width: { ideal: 1280 },
-            height: { ideal: 720 }
+                width: { ideal: 1280 },
+                height: { ideal: 720 }
             }
         });
 
         cameraVideo.srcObject = cameraStream;
 
-        cameraVideo.onloadedmetadata = async () => {
-            try {
-                await cameraVideo.play();
-                cameraError.style.display = 'none';
-            } catch (error) {
-                    cameraError.textContent = 'Erreur vidéo : ' + error.message;
-            }
-        };
+        await cameraVideo.play();
 
     } catch (error) {
-    console.error('Erreur caméra :', error);
 
-    cameraError.style.display = 'block';
-    cameraError.textContent =
-        'Erreur caméra : ' + error.name +
-        ' | ' + error.message;
-}
+        console.error("Erreur caméra :", error);
+
+        cameraError.style.display = 'block';
+        cameraError.textContent = error.name + " : " + error.message;
+
+        stopCamera();
+
+    } finally {
+        cameraStarting = false;
+    }
 }
 
 // Arrêter la caméra
-
 function stopCamera() {
 
     if (cameraStream) {
@@ -300,18 +305,22 @@ function stopCamera() {
 }
 
 // Changer de caméra
-
 switchCameraButton.addEventListener('click', async () => {
+
+    const wasRunning = !!cameraStream;
+
+    stopCamera();
 
     facingMode = facingMode === 'environment'
         ? 'user'
         : 'environment';
 
-    await startCamera();
+    if (wasRunning) {
+        await startCamera();
+    }
 });
 
 // Prendre une photo
-
 takePhotoButton.addEventListener('click', () => {
 
     if (!cameraVideo.videoWidth) return;
@@ -342,7 +351,6 @@ takePhotoButton.addEventListener('click', () => {
 });
 
 // Reprendre une photo
-
 retakePhotoButton.addEventListener('click', () => {
 
     capturedPhoto.removeAttribute('src');
@@ -354,6 +362,7 @@ retakePhotoButton.addEventListener('click', () => {
     retakePhotoButton.style.visibility = 'hidden';
 
 });
+
 // NAVIGATION
 const screens = {
     chat: 'chatScreen',
@@ -375,6 +384,11 @@ document.querySelectorAll('.bottomnav button[data-tab]').forEach(btn => {
         });
 
         document.getElementById(screens[tab]).classList.remove('hidden');
+        if (tab === 'camera') {
+            startCamera();
+        } else {
+            stopCamera();
+        }
 
         document.querySelectorAll('.bottomnav button').forEach(b => {
             b.classList.remove('active');
