@@ -83,14 +83,23 @@ function saveMessages() {
 function renderChatList() {
     document.getElementById('chatlist').innerHTML = chats.map((c, index) => {
 
-        const preview = c[2];
+        const previewIcons = {
+    'Reçu': 'recu.png',
+    'Ouvert': 'ouvert.png',
+    'Appuyé 2 fois pour répondre': 'app.png'
+};
+
+const previewIcon = previewIcons[c[2]] || '';
 
         return `
             <div class="chatrow" data-contact-id="${c[3]}">
                 <img class="chatavatar" src="images/${c[0]}" alt="">
                 <div class="chatmeta">
                     <div class="chatname">${c[1]}</div>
-                    <div class="preview">${escapeHTML(preview)}</div>
+                    <div class="preview">
+    ${previewIcon ? `<img class="preview-icon" src="images/icons/${previewIcon}" alt="">` : ''}
+    <span>${escapeHTML(c[2])}</span>
+</div>
                 </div>
                 ${streaks[index] !== null && streaks[index] !== undefined
                     ? `<span class="streak-count">${streaks[index]} 🔥</span>` : ''}
