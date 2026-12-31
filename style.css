@@ -716,3 +716,289 @@ body {
     background: transparent;
     border-top-color: transparent;
 }
+
+/* =================================
+   NOUVELLE INTERFACE CAMERA
+================================= */
+
+.app.camera-open {
+    background: #000;
+}
+
+.app.camera-open > #cameraScreen {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    flex: none;
+    overflow: hidden;
+    background: #000;
+}
+
+/* Barre du haut */
+
+.app.camera-open > .topbar {
+    position: absolute;
+    z-index: 8;
+    top: env(safe-area-inset-top);
+    left: 0;
+    right: 0;
+    background: transparent;
+}
+
+.app.camera-open .topbar h1,
+.app.camera-open .topbar .settings {
+    display: none;
+}
+
+.app.camera-open .topbar .iconbtn img {
+    filter: brightness(0) invert(1);
+}
+
+/* Barre du bas */
+
+.app.camera-open > .bottomnav {
+    position: absolute;
+    z-index: 9;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(86px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: #000;
+    border: 0;
+}
+
+.app.camera-open .bottomnav button {
+    color: #fff;
+}
+
+.app.camera-open .bottomnav button img {
+    filter: brightness(0) invert(1);
+}
+
+.app.camera-open .bottomnav small {
+    color: #fff;
+}
+
+/* Vidéo */
+
+#cameraVideo,
+#capturedPhoto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Outils latéraux */
+
+.camera-tools {
+    position: absolute;
+    z-index: 5;
+    top: calc(env(safe-area-inset-top) + 105px);
+    right: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 15px;
+}
+
+.camera-tool {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 34px;
+    padding: 2px 0;
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.camera-tool img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+.handsfree-icon {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border: 2px solid white;
+    border-radius: 50%;
+}
+
+.camera-collapse {
+    width: 45px;
+    height: 45px;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(0,0,0,.45);
+}
+
+.camera-switch {
+    position: absolute;
+    top: -90px;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    background: transparent;
+}
+
+.camera-switch img {
+    width: 30px;
+    filter: brightness(0) invert(1);
+}
+
+/* Zoom */
+
+.camera-zoom {
+    position: absolute;
+    z-index: 5;
+    bottom: calc(205px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 3px;
+    padding: 4px;
+    border-radius: 30px;
+    background: rgba(30,30,30,.55);
+    backdrop-filter: blur(10px);
+}
+
+.camera-zoom button {
+    width: 40px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: white;
+    font-weight: 600;
+}
+
+.camera-zoom button.selected {
+    color: #fffc00;
+    background: rgba(255,255,255,.15);
+}
+
+/* Carrousel */
+
+.camera-lens-area {
+    position: absolute;
+    z-index: 5;
+    left: 0;
+    right: 0;
+    bottom: calc(86px + env(safe-area-inset-bottom));
+    padding: 0 12px 8px;
+    background: linear-gradient(0deg,rgba(0,0,0,.75),transparent);
+}
+
+.camera-lens-row {
+    height: 112px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.camera-ai,
+.camera-memories {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 55px;
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 32px;
+}
+
+.camera-memories img {
+    width: 38px;
+    height: 38px;
+    filter: brightness(0) invert(1);
+}
+
+.camera-ai span {
+    font-size: 17px;
+}
+
+.lens-carousel {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.lens-carousel::-webkit-scrollbar {
+    display: none;
+}
+
+.lens-item {
+    flex: 0 0 65px;
+    width: 65px;
+    height: 65px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #555;
+}
+
+.lens-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.lens-item.selected {
+    border-color: #ed3154;
+}
+
+/* Catégories */
+
+.lens-categories {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+}
+
+.lens-categories button {
+    flex: 0 0 auto;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 22px;
+    background: transparent;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.lens-categories button.selected {
+    background: rgba(0,0,0,.5);
+    outline: 1px solid rgba(255,255,255,.25);
+}
+
+/* Bouton reprendre */
+
+#retakePhoto {
+    z-index: 7;
+    display: block;
+    position: absolute;
+    right: 24px;
+    bottom: calc(190px + env(safe-area-inset-bottom));
+}
