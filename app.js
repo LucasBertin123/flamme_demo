@@ -82,12 +82,8 @@ function saveMessages() {
 
 function renderChatList() {
     document.getElementById('chatlist').innerHTML = chats.map((c, index) => {
-        const messages = getMessages(c[3]);
-        const lastMessage = messages[messages.length - 1];
 
-        const preview = lastMessage
-            ? (lastMessage.sender === 'me' ? 'Vous : ' : '') + lastMessage.text
-            : c[2];
+        const preview = c[2];
 
         return `
             <div class="chatrow" data-contact-id="${c[3]}">
