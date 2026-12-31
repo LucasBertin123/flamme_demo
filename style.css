@@ -863,7 +863,7 @@ body {
 .camera-zoom {
     position: absolute;
     z-index: 5;
-    bottom: calc(205px + env(safe-area-inset-bottom));
+    bottom: calc(225px + env(safe-area-inset-bottom));
     left: 50%;
     transform: translateX(-50%);
     display: flex;
@@ -1001,16 +1001,6 @@ body {
     position: absolute;
     right: 24px;
     bottom: calc(190px + env(safe-area-inset-bottom));
-}
-/* Agrandir les boutons de zoom */
-.camera-zoom {
-    padding: 5px;
-}
-
-.camera-zoom button {
-    height: 42px;
-    width: 46px;
-    font-size: 15px;
 }
 /* Centrage des icônes des outils caméra */
 .camera-tool {
