@@ -83,11 +83,18 @@ function saveMessages() {
 function renderChatList() {
     document.getElementById('chatlist').innerHTML = chats.map((c, index) => {
 
-        const previewIcons = {
-    'Reçu': 'recu.png',
-    'Ouvert': 'ouvert.png',
-    'Appuyé 2 fois pour répondre': 'app.png'
-};
+        let previewIcon = '';
+
+if (c[2].startsWith('Reçu')) {
+    previewIcon = 'recu.png';
+} else if (c[2].startsWith('Ouvert')) {
+    previewIcon = 'ouvert.png';
+} else if (
+    c[2].startsWith('Appuyez 2x') ||
+    c[2].startsWith('Appuyé 2 fois')
+) {
+    previewIcon = 'app.png';
+}
 
 const previewIcon = previewIcons[c[2]] || '';
 
