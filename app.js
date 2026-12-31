@@ -96,8 +96,6 @@ if (c[2].startsWith('Reçu')) {
     previewIcon = 'app.png';
 }
 
-const previewIcon = previewIcons[c[2]] || '';
-
         return `
             <div class="chatrow" data-contact-id="${c[3]}">
                 <img class="chatavatar" src="images/${c[0]}" alt="">
