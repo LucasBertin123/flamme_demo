@@ -1,7 +1,7 @@
 
 const chats = [
     ['avatar_les_gros_nullos_du_cul.jpg', 'Les gros nullos du cul', 'Appuyez 2x pour répondre', 'groupe'],
-    ['avatar_tacha.jpg', 'Tacha', '2 nouveaux Chats · 1j', 'tacha'],
+    ['avatar_tacha.jpg', 'Tacha', 'Reçu · 1 j.', 'tacha'],
     ['avatar_victor.jpg', 'Victor', 'Appuyez 2x pour répondre', 'victor'],
     ['avatar_fafy.jpg', 'Ma Fafy', 'Reçu · 3 sem.', 'fafy'],
     ['avatar_sam.jpg', 'Qui fait la fête ?', 'A réagi à un Chat · 5 sem.', 'fete'],
