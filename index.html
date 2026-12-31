@@ -63,43 +63,108 @@
 
     </section>
     
-    <!-- CAMERA -->
-    <section class="screen hidden" id="cameraScreen">
 
-    <!-- Flux vidéo de la caméra -->
+<!-- CAMERA -->
+<section class="screen hidden" id="cameraScreen">
+
     <video id="cameraVideo" autoplay playsinline muted></video>
-
-    <!-- Photo temporaire après capture -->
     <img id="capturedPhoto" alt="Photo prise">
 
-    <!-- Message d'erreur -->
     <div id="cameraError">
         Impossible d'accéder à la caméra.
         Vérifie les autorisations de ton iPhone.
     </div>
 
-    <!-- Outils caméra -->
-    <div class="camera-tools">
-        <button type="button" id="switchCamera">
+    <!-- Outils à droite -->
+    <div class="camera-tools" id="cameraTools">
+
+        <button type="button" class="camera-tool">
+            <img src="images/icons/flash.png" alt="">
+            <span>Flash</span>
+        </button>
+
+        <button type="button" class="camera-tool">
+            <img src="images/icons/music.png" alt="">
+            <span>Sons</span>
+        </button>
+
+        <button type="button" class="camera-tool">
+            <span class="handsfree-icon">▣</span>
+            <span>Mains libres</span>
+        </button>
+
+        <button type="button" id="collapseCameraTools"
+                class="camera-tool camera-collapse">
+            <span>⌄</span>
+        </button>
+
+        <!-- Important : cet ID est utilisé dans app.js -->
+        <button type="button" id="switchCamera" class="camera-switch">
             <img src="images/icons/flip.png" alt="Changer de caméra">
         </button>
-    </div>
-
-    <!-- Commandes du bas -->
-    <div class="camera-bottom">
-
-        <span class="camera-placeholder">✧</span>
-
-        <button type="button" class="shutter" id="takePhoto">
-        </button>
-
-        <button type="button" class="retake" id="retakePhoto">
-            ↻
-        </button>
 
     </div>
+
+    <!-- Zoom -->
+    <div class="camera-zoom">
+        <button type="button" data-zoom="0.5">.5</button>
+        <button type="button" data-zoom="1" class="selected">1x</button>
+        <button type="button" data-zoom="2">2</button>
+    </div>
+
+    <!-- Carrousel -->
+    <div class="camera-lens-area">
+
+        <div class="camera-lens-row">
+
+            <button type="button" class="camera-ai">A<span>✦</span></button>
+
+            <button type="button" class="camera-memories">
+                <img src="images/icons/stories.png" alt="">
+                <i></i>
+            </button>
+
+            <button type="button" class="shutter" id="takePhoto"></button>
+
+            <div class="lens-carousel">
+
+                <button class="lens-item selected" type="button">
+                    <img src="images/avatar_lucas.jpg" alt="">
+                </button>
+
+                <button class="lens-item" type="button">
+                    <img src="images/avatar_victor.jpg" alt="">
+                </button>
+
+                <button class="lens-item" type="button">
+                    <img src="images/avatar_tacha.jpg" alt="">
+                </button>
+
+                <button class="lens-item" type="button">
+                    <img src="images/story_tony.jpg" alt="">
+                </button>
+
+                <button class="lens-item" type="button">
+                    <img src="images/story_charly.jpg" alt="">
+                </button>
+
+            </div>
+        </div>
+
+        <div class="lens-categories">
+            <button type="button">Récents</button>
+            <button type="button">Favoris</button>
+            <button type="button" class="selected">Pour vous</button>
+            <button type="button">Nouvel an</button>
+        </div>
+
+    </div>
+
+    <!-- Reprendre une photo -->
+    <button type="button" class="retake" id="retakePhoto">↻</button>
 
 </section>
+
 
     <!-- STORIES -->
     <section class="screen hidden" id="storiesScreen">
