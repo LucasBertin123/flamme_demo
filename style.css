@@ -1024,3 +1024,15 @@ body {
     transform: none;
     line-height: 1;
 }
+.preview {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.preview-icon {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
