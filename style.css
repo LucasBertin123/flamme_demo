@@ -1002,3 +1002,35 @@ body {
     right: 24px;
     bottom: calc(190px + env(safe-area-inset-bottom));
 }
+/* Agrandir les boutons de zoom */
+.camera-zoom {
+    padding: 5px;
+}
+
+.camera-zoom button {
+    height: 42px;
+    width: 46px;
+    font-size: 15px;
+}
+/* Centrage des icônes des outils caméra */
+.camera-tool {
+    justify-content: center;
+    text-align: center;
+}
+
+.camera-tool img,
+.handsfree-icon {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.camera-collapse {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.camera-collapse span {
+    transform: none;
+    line-height: 1;
+}
