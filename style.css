@@ -1166,7 +1166,7 @@ body {
 .message-form {
     gap: 4px;
     padding-left: 10px;
-    padding-right: 10px;
+    padding-right: 15px;
 }
 
 .message-camera {
