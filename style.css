@@ -1036,3 +1036,34 @@ body {
     object-fit: contain;
     flex-shrink: 0;
 }
+/* PROFIL TACHA */
+
+#profileScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: white;
+    overflow: hidden;
+}
+
+.tacha-profile-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.profile-back {
+    position: absolute;
+    top: calc(env(safe-area-inset-top) + 12px);
+    left: 18px;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.35);
+    color: white;
+    font-size: 38px;
+    line-height: 32px;
+    cursor: pointer;
+}
