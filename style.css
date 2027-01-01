@@ -1067,3 +1067,99 @@ body {
     line-height: 32px;
     cursor: pointer;
 }
+
+/* =================================
+   NOUVELLE BARRE DE CONVERSATION
+================================= */
+
+.message-form {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px calc(8px + env(safe-area-inset-bottom));
+    border-top: 1px solid #eee;
+    background: white;
+}
+
+/* Bouton caméra noir */
+
+.message-camera {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    border: none;
+    border-radius: 50%;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.message-camera img {
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+/* Champ de saisie */
+
+.message-input-wrapper {
+    height: 48px;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    border: 1px solid #dedede;
+    border-radius: 30px;
+    background: white;
+    padding: 0 10px 0 15px;
+}
+
+.message-input-wrapper input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 15px;
+    padding: 0;
+}
+
+/* Icône audio dans le champ */
+
+.message-audio {
+    border: none;
+    background: transparent;
+    color: #555;
+    font-size: 27px;
+    padding: 0 2px;
+}
+
+/* Icônes à droite */
+
+.message-extra {
+    flex: 0 0 30px;
+    width: 30px;
+    height: 42px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #454b50;
+    font-size: 29px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.message-games {
+    font-size: 25px;
+}
+
+/* Masquer l'ancien bouton d'envoi */
+
+.send-message {
+    display: none;
+}
