@@ -37,9 +37,6 @@ const storyData = [
 
 const initialMessages = {
     tacha: [
-        { sender: "them", text: "Coucou ça va ?", time: "14:32" },
-        { sender: "me", text: "Oui et toi ?", time: "14:35" },
-        { sender: "them", text: "Tranquille !", time: "14:36" }
     ],
 
     victor: [
