@@ -873,8 +873,8 @@ body {
 }
 
 .message-form button img {
-    width: 48px;
-    height: 48px;
+    width: 240px;
+    height: 240px;
     object-fit: contain;
     display: block;
 }
