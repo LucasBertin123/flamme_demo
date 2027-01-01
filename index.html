@@ -224,18 +224,36 @@
 
         <div class="message-form">
 
-            <button type="button" class="message-add">＋</button>
 
-            <input
-                type="text"
-                id="messageInput"
-                placeholder="Envoyer un Chat"
-                autocomplete="off"
-            >
+<div class="message-form">
 
-            <button type="button" id="sendMessage" class="send-message">
-                ➤
-            </button>
+    <!-- Bouton caméra -->
+    <button type="button" class="message-camera">
+        <img src="images/icons/camera.png" alt="Caméra">
+    </button>
+
+    <!-- Champ de saisie -->
+    <div class="message-input-wrapper">
+        <input
+            type="text"
+            id="messageInput"
+            placeholder="Envoyer un Chat"
+            autocomplete="off"
+        >
+
+        <button type="button" class="message-audio">♫</button>
+    </div>
+
+    <!-- Icônes à droite -->
+    <button type="button" class="message-extra message-smile">☺</button>
+    <button type="button" class="message-extra message-gallery">▧</button>
+    <button type="button" class="message-extra message-games">🎮</button>
+
+    <!-- Bouton conservé pour le fonctionnement de app.js -->
+    <button type="button" id="sendMessage" class="send-message">➤</button>
+
+</div>
+
 
         </div>
 
