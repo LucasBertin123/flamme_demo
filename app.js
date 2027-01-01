@@ -4,7 +4,7 @@ const chats = [
     ['avatar_tacha.jpg', 'Tacha', 'Reçu · 1 j.', 'tacha'],
     ['avatar_victor.jpg', 'Victor', 'Appuyez 2x pour répondre', 'victor'],
     ['avatar_fafy.jpg', 'Ma Fafy', 'Reçu · 3 sem.', 'fafy'],
-    ['avatar_sam.jpg', 'Qui fait la fête ?', 'A réagi à un Chat · 5 sem.', 'fete'],
+    ['avatar_les_gros_nullos_du_cul.jpg', 'Qui fait la fête ?', 'A réagi à un Chat · 5 sem.', 'fete'],
     ['avatar_flo.jpg', 'Flooo', 'Reçu · 5 sem.', 'flo'],
     ['avatar_ju.jpg', 'Julian Pomes', 'Toulouse, Département de la Haute-Garonne', 'julian'],
     ['avatar_bastien.jpg', 'Bastien', 'Reçu · 10 sem.', 'bastien'],
