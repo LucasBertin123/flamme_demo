@@ -230,8 +230,8 @@ function sendFakeMessage() {
     renderChatList();
 }
 
-// BOUTON ENVOYER
-document.getElementById('sendMessage').addEventListener('click', sendFakeMessage);
+// BOUTON ENVOYER : touche Entrée
+// L'envoi se fait avec la touche Entrée.
 
 // ENVOI AVEC LA TOUCHE ENTRÉE
 document.getElementById('messageInput').addEventListener('keydown', event => {
