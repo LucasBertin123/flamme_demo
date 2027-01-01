@@ -195,12 +195,22 @@ body {
 }
 
 .preview {
+    display: flex;
+    align-items: center;
+    gap: 5px;
     font-size: 13px;
     color: #777;
     margin-top: 5px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+.preview-icon {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+    flex-shrink: 0;
 }
 
 .cameraico {
@@ -218,7 +228,7 @@ body {
 ================================= */
 
 .streak-count {
-    color: #000000;
+    color: #000;
     font-size: 14px;
     font-weight: 400;
     white-space: nowrap;
@@ -400,8 +410,6 @@ body {
     height: 100%;
 }
 
-/* Vidéo de la caméra */
-
 #cameraVideo,
 #capturedPhoto {
     position: absolute;
@@ -419,8 +427,6 @@ body {
     display: none;
 }
 
-/* Message d'erreur */
-
 #cameraError {
     display: none;
     position: absolute;
@@ -430,367 +436,6 @@ body {
     text-align: center;
     color: white;
     font-size: 15px;
-}
-
-/* Outils caméra */
-
-.camera-tools {
-    position: absolute;
-    z-index: 2;
-    right: 20px;
-    top: 25px;
-}
-
-.camera-tools button {
-    border: 0;
-    background: rgba(0,0,0,0.35);
-    border-radius: 50%;
-    width: 45px;
-    height: 45px;
-    display: grid;
-    place-items: center;
-}
-
-.camera-tools img {
-    width: 27px;
-    height: 27px;
-    object-fit: contain;
-}
-
-/* Commandes du bas */
-
-.camera-bottom {
-    position: absolute;
-    z-index: 2;
-    bottom: 45px;
-    left: 0;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-}
-
-.camera-placeholder {
-    font-size: 32px;
-    width: 55px;
-    text-align: center;
-}
-
-/* Bouton photo */
-
-.shutter {
-    width: 82px;
-    height: 82px;
-    border: 6px solid white;
-    background: transparent;
-    border-radius: 50%;
-    cursor: pointer;
-}
-
-/* Bouton reprendre */
-
-.retake {
-    width: 55px;
-    height: 55px;
-    border: 0;
-    border-radius: 50%;
-    background: rgba(0,0,0,0.4);
-    color: white;
-    font-size: 35px;
-    cursor: pointer;
-    visibility: hidden;
-}
-
-/* =================================
-   MESSAGERIE FICTIVE
-================================= */
-
-.app.conversation-open > .topbar,
-.app.conversation-open > .bottomnav {
-    display: none;
-}
-
-.conversation-screen {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    background: #fff;
-}
-
-.conversation-screen.hidden {
-    display: none !important;
-}
-
-/* En-tête de conversation */
-
-.conversation-header {
-    height: 68px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 15px;
-    border-bottom: 1px solid #eee;
-    background: #fff;
-}
-
-.back-chat {
-    border: 0;
-    background: none;
-    font-size: 38px;
-    line-height: 1;
-    padding: 0 5px;
-    color: #111;
-    cursor: pointer;
-}
-
-.conversation-header > img:first-of-type {
-    width: 43px;
-    height: 43px;
-    border-radius: 50%;
-    object-fit: cover;
-}
-
-.conversation-contact {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-width: 0;
-    gap: 4px;
-}
-
-.conversation-contact strong {
-    font-size: 17px;
-    font-weight: 600;
-}
-
-.conversation-contact small {
-    font-size: 11px;
-    color: #888;
-}
-
-.conversation-call {
-    width: 27px;
-    height: 27px;
-    object-fit: contain;
-}
-
-/* Liste des messages */
-
-.messages-list {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    padding: 18px 14px;
-}
-
-/* Messages */
-
-.message-bubble {
-    display: flex;
-    flex-direction: column;
-    width: fit-content;
-    max-width: 75%;
-    margin: 6px 12px;
-    padding: 5px 0 5px 5px;
-    border-left: 3px solid transparent;
-    border-radius: 0;
-    background: transparent;
-    font-size: 15px;
-    line-height: 1.4;
-    overflow-wrap: anywhere;
-}
-
-.message-them {
-    align-self: flex-start;
-    border-left-color: #0a84ff;
-    color: #000;
-}
-
-.message-me {
-    align-self: flex-start;
-    border-left-color: #ff3b30;
-    color: #000;
-}
-
-.message-text {
-    white-space: pre-wrap;
-}
-
-.message-time {
-    font-size: 10px;
-    color: #777;
-    text-align: right;
-    margin-top: 4px;
-}
-
-/* Barre d'envoi */
-
-.message-form {
-    min-height: 65px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
-    border-top: 1px solid #eee;
-    background: white;
-}
-
-.message-add {
-    width: 35px;
-    height: 35px;
-    border: 0;
-    border-radius: 50%;
-    background: #fffc00;
-    font-size: 25px;
-    flex-shrink: 0;
-}
-
-.message-form input {
-    flex: 1;
-    min-width: 0;
-    height: 42px;
-    border: 0;
-    outline: none;
-    border-radius: 22px;
-    background: #f2f2f2;
-    padding: 0 16px;
-    font-size: 14px;
-}
-
-.send-message {
-    width: 38px;
-    height: 38px;
-    border: 0;
-    border-radius: 50%;
-    background: #fffc00;
-    font-size: 19px;
-    flex-shrink: 0;
-}
-
-/* =================================
-   RESPONSIVE
-================================= */
-
-@media (min-width: 560px) {
-    .app {
-        border-left: 1px solid #eee;
-        border-right: 1px solid #eee;
-    }
-}
-
-
-/* =================================
-   MODE CAMERA : BANDES TRANSPARENTES
-   Ces règles ne s'activent que sur l'onglet appareil photo.
-================================= */
-.app.camera-open {
-    isolation: isolate;
-}
-
-.app.camera-open > #cameraScreen {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    width: 100%;
-    height: 100%;
-    flex: none;
-}
-
-.app.camera-open > .topbar {
-    position: relative;
-    z-index: 5;
-    background: transparent;
-}
-
-.app.camera-open > .bottomnav {
-    position: absolute;
-    z-index: 5;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: transparent;
-    border-top-color: transparent;
-}
-
-/* =================================
-   NOUVELLE INTERFACE CAMERA
-================================= */
-
-.app.camera-open {
-    background: #000;
-}
-
-.app.camera-open > #cameraScreen {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    width: 100%;
-    height: 100%;
-    flex: none;
-    overflow: hidden;
-    background: #000;
-}
-
-/* Barre du haut */
-
-.app.camera-open > .topbar {
-    position: absolute;
-    z-index: 8;
-    top: env(safe-area-inset-top);
-    left: 0;
-    right: 0;
-    background: transparent;
-}
-
-.app.camera-open .topbar h1,
-.app.camera-open .topbar .settings {
-    display: none;
-}
-
-.app.camera-open .topbar .iconbtn img {
-    filter: brightness(0) invert(1);
-}
-
-/* Barre du bas */
-
-.app.camera-open > .bottomnav {
-    position: absolute;
-    z-index: 9;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: calc(86px + env(safe-area-inset-bottom));
-    padding-bottom: env(safe-area-inset-bottom);
-    background: #000;
-    border: 0;
-}
-
-.app.camera-open .bottomnav button {
-    color: #fff;
-}
-
-.app.camera-open .bottomnav button img {
-    filter: brightness(0) invert(1);
-}
-
-.app.camera-open .bottomnav small {
-    color: #fff;
-}
-
-/* Vidéo */
-
-#cameraVideo,
-#capturedPhoto {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
 }
 
 /* Outils latéraux */
@@ -809,6 +454,7 @@ body {
 .camera-tool {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
     min-height: 34px;
     padding: 2px 0;
@@ -817,6 +463,7 @@ body {
     color: white;
     font-size: 14px;
     font-weight: 600;
+    text-align: center;
 }
 
 .camera-tool img {
@@ -824,6 +471,7 @@ body {
     height: 28px;
     object-fit: contain;
     filter: brightness(0) invert(1);
+    flex-shrink: 0;
 }
 
 .handsfree-icon {
@@ -833,6 +481,7 @@ body {
     place-items: center;
     border: 2px solid white;
     border-radius: 50%;
+    flex-shrink: 0;
 }
 
 .camera-collapse {
@@ -841,6 +490,10 @@ body {
     justify-content: center;
     border-radius: 50%;
     background: rgba(0,0,0,.45);
+}
+
+.camera-collapse span {
+    line-height: 1;
 }
 
 .camera-switch {
@@ -993,7 +646,7 @@ body {
     outline: 1px solid rgba(255,255,255,.25);
 }
 
-/* Bouton reprendre */
+/* Reprendre une photo */
 
 #retakePhoto {
     z-index: 7;
@@ -1001,42 +654,234 @@ body {
     position: absolute;
     right: 24px;
     bottom: calc(190px + env(safe-area-inset-bottom));
-}
-/* Centrage des icônes des outils caméra */
-.camera-tool {
-    justify-content: center;
-    text-align: center;
+    width: 55px;
+    height: 55px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0,0,0,.4);
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
+    visibility: hidden;
 }
 
-.camera-tool img,
-.handsfree-icon {
+/* =================================
+   CONVERSATION
+================================= */
+
+.app.conversation-open > .topbar,
+.app.conversation-open > .bottomnav {
+    display: none;
+}
+
+.conversation-screen {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+}
+
+.conversation-screen.hidden {
+    display: none !important;
+}
+
+/* En-tête */
+
+.conversation-header {
+    height: 68px;
     flex-shrink: 0;
-    margin: 0;
-}
-
-.camera-collapse {
     display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 12px;
+    padding: 8px 15px;
+    border-bottom: 1px solid #eee;
+    background: #fff;
 }
 
-.camera-collapse span {
-    transform: none;
+.back-chat {
+    border: 0;
+    background: none;
+    font-size: 38px;
     line-height: 1;
-}
-.preview {
-    display: flex;
-    align-items: center;
-    gap: 5px;
+    padding: 0 5px;
+    color: #111;
+    cursor: pointer;
 }
 
-.preview-icon {
-    width: 14px;
-    height: 14px;
-    object-fit: contain;
-    flex-shrink: 0;
+.conversation-header > img:first-of-type {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    object-fit: cover;
 }
-/* PROFIL TACHA */
+
+.conversation-contact {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 4px;
+}
+
+.conversation-contact strong {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.conversation-contact small {
+    font-size: 11px;
+    color: #888;
+}
+
+.conversation-call {
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
+}
+
+/* Messages */
+
+.messages-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 18px 14px;
+}
+
+.message-bubble {
+    display: flex;
+    flex-direction: column;
+    width: fit-content;
+    max-width: 75%;
+    margin: 6px 12px;
+    padding: 5px 0 5px 5px;
+    border-left: 3px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    font-size: 15px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.message-them {
+    align-self: flex-start;
+    border-left-color: #0a84ff;
+    color: #000;
+}
+
+.message-me {
+    align-self: flex-start;
+    border-left-color: #ff3b30;
+    color: #000;
+}
+
+.message-text {
+    white-space: pre-wrap;
+}
+
+.message-time {
+    font-size: 10px;
+    color: #777;
+    text-align: right;
+    margin-top: 4px;
+}
+
+/* =================================
+   BARRE DE CONVERSATION PNG
+================================= */
+
+.message-form {
+    min-height: 78px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    border-top: 1px solid #eee;
+    background: white;
+}
+
+/* Caméra */
+
+.message-camera {
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    border: none;
+    border-radius: 50%;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.message-camera img {
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+/* Champ de saisie */
+
+.message-input-wrapper {
+    height: 45px;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    border: 1px solid #dedede;
+    border-radius: 30px;
+    background: white;
+    padding: 0 9px 0 12px;
+}
+
+.message-input-wrapper input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    padding: 0;
+}
+
+/* Boutons audio et icônes */
+
+.message-audio,
+.message-extra {
+    border: none;
+    background: transparent;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.message-audio {
+    flex: 0 0 26px;
+}
+
+.message-extra {
+    width: 25px;
+    height: 42px;
+    flex: 0 0 25px;
+}
+
+.message-form button img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    display: block;
+}
+
+/* =================================
+   PROFIL TACHA
+================================= */
 
 #profileScreen {
     position: fixed;
@@ -1061,7 +906,7 @@ body {
     height: 42px;
     border: none;
     border-radius: 50%;
-    background: rgba(0, 0, 0, 0.35);
+    background: rgba(0,0,0,.35);
     color: white;
     font-size: 38px;
     line-height: 32px;
@@ -1069,140 +914,74 @@ body {
 }
 
 /* =================================
-   NOUVELLE BARRE DE CONVERSATION
+   MODE CAMERA
 ================================= */
 
-.message-form {
-    min-height: 78px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 14px calc(8px + env(safe-area-inset-bottom));
-    border-top: 1px solid #eee;
-    background: white;
-}
-
-/* Bouton caméra noir */
-
-.message-camera {
-    width: 48px;
-    height: 48px;
-    flex: 0 0 48px;
-    border: none;
-    border-radius: 50%;
+.app.camera-open {
+    isolation: isolate;
     background: #000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
-.message-camera img {
-    width: 27px;
-    height: 27px;
-    object-fit: contain;
+.app.camera-open > #cameraScreen {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    flex: none;
+    overflow: hidden;
+    background: #000;
+}
+
+.app.camera-open > .topbar {
+    position: absolute;
+    z-index: 8;
+    top: env(safe-area-inset-top);
+    left: 0;
+    right: 0;
+    background: transparent;
+}
+
+.app.camera-open .topbar h1,
+.app.camera-open .topbar .settings {
+    display: none;
+}
+
+.app.camera-open .topbar .iconbtn img {
     filter: brightness(0) invert(1);
 }
 
-/* Champ de saisie */
-
-.message-input-wrapper {
-    height: 48px;
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    border: 1px solid #dedede;
-    border-radius: 30px;
-    background: white;
-    padding: 0 10px 0 15px;
+.app.camera-open > .bottomnav {
+    position: absolute;
+    z-index: 9;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(86px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: #000;
+    border: 0;
 }
 
-.message-input-wrapper input {
-    flex: 1;
-    min-width: 0;
-    height: 100%;
-    border: none;
-    outline: none;
-    background: transparent;
-    font-size: 15px;
-    padding: 0;
+.app.camera-open .bottomnav button {
+    color: #fff;
 }
 
-/* Icône audio dans le champ */
-
-.message-audio {
-    border: none;
-    background: transparent;
-    color: #555;
-    font-size: 27px;
-    padding: 0 2px;
+.app.camera-open .bottomnav button img {
+    filter: brightness(0) invert(1);
 }
 
-/* Icônes à droite */
-
-.message-extra {
-    flex: 0 0 30px;
-    width: 30px;
-    height: 42px;
-    padding: 0;
-    border: none;
-    background: transparent;
-    color: #454b50;
-    font-size: 29px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.app.camera-open .bottomnav small {
+    color: #fff;
 }
 
-.message-games {
-    font-size: 25px;
-}
+/* =================================
+   RESPONSIVE
+================================= */
 
-/* Masquer l'ancien bouton d'envoi */
-
-.send-message {
-    display: none;
-}
-.message-form {
-    gap: 4px;
-    padding-left: 10px;
-    padding-right: 15px;
-}
-
-.message-camera {
-    width: 43px;
-    height: 43px;
-    flex: 0 0 43px;
-}
-
-.message-extra {
-    width: 25px;
-    flex: 0 0 25px;
-    font-size: 25px;
-}
-
-.message-input-wrapper {
-    flex: 1;
-    min-width: 0;
-}
-.message-form button img {
-    width: 24px;
-    height: 24px;
-    object-fit: contain;
-}
-
-.message-audio,
-.message-extra {
-    border: none;
-    background: transparent;
-    padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.message-extra {
-    width: 28px;
-    height: 42px;
-    flex: 0 0 28px;
+@media (min-width: 560px) {
+    .app {
+        border-left: 1px solid #eee;
+        border-right: 1px solid #eee;
+    }
 }
