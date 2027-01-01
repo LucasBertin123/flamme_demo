@@ -8,7 +8,7 @@ const chats = [
     ['avatar_flo.jpg', 'Flooo', 'Reçu · 5 sem.', 'flo'],
     ['avatar_ju.jpg', 'Julian Pomes', 'Toulouse, Département de la Haute-Garonne', 'julian'],
     ['avatar_bastien.jpg', 'Bastien', 'Reçu · 10 sem.', 'bastien'],
-    ['avatar_sam.jpg', 'Marine', 'Ouvert · 12 sem.', 'marine']
+    ['avatar_marine.jpg', 'Marine', 'Ouvert · 12 sem.', 'marine']
 ];
 
 // Nombre de jours de flammes par contact
