@@ -101,10 +101,10 @@ if (c[2].startsWith('Reçu')) {
                     <div class="preview">
     ${previewIcon ? `<img class="preview-icon" src="images/icons/${previewIcon}" alt="">` : ''}
     <span>${escapeHTML(c[2])}</span>
+    ${streaks[index] !== null && streaks[index] !== undefined
+        ? `<span class="streak-count">${streaks[index]} 🔥</span>` : ''}
 </div>
                 </div>
-                ${streaks[index] !== null && streaks[index] !== undefined
-                    ? `<span class="streak-count">${streaks[index]} 🔥</span>` : ''}
                 <div class="cameraico">
                     <img src="images/icons/camera2.png" alt="">
                 </div>
