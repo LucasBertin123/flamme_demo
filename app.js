@@ -154,6 +154,23 @@ function openConversation(contactId) {
     document.querySelector('.app').classList.add('conversation-open');
 
     renderMessages();
+    // OUVRIR LE PROFIL DE TACHA
+document.getElementById('conversationAvatar').addEventListener('click', () => {
+
+    if (currentContact !== 'tacha') return;
+
+    document.getElementById('conversationScreen').classList.add('hidden');
+    document.getElementById('profileScreen').classList.remove('hidden');
+
+});
+
+// RETOUR DEPUIS LE PROFIL
+document.getElementById('backFromTachaProfile').addEventListener('click', () => {
+
+    document.getElementById('profileScreen').classList.add('hidden');
+    document.getElementById('conversationScreen').classList.remove('hidden');
+
+});
 }
 
 // AFFICHAGE DES MESSAGES
