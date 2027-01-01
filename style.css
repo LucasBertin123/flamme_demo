@@ -1185,3 +1185,24 @@ body {
     flex: 1;
     min-width: 0;
 }
+.message-form button img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.message-audio,
+.message-extra {
+    border: none;
+    background: transparent;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.message-extra {
+    width: 28px;
+    height: 42px;
+    flex: 0 0 28px;
+}
