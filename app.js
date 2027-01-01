@@ -154,6 +154,7 @@ function openConversation(contactId) {
     document.querySelector('.app').classList.add('conversation-open');
 
     renderMessages();
+    }
     // OUVRIR LE PROFIL DE TACHA
 document.getElementById('conversationAvatar').addEventListener('click', () => {
 
@@ -171,7 +172,7 @@ document.getElementById('backFromTachaProfile').addEventListener('click', () => 
     document.getElementById('conversationScreen').classList.remove('hidden');
 
 });
-}
+
 
 // AFFICHAGE DES MESSAGES
 function renderMessages() {
